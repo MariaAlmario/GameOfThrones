@@ -1,0 +1,425 @@
+/* ===== FONDO GENERAL ===== */
+body {
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQwK9QSwUrVU76ZkcUcVg8HHv5LWvwgvAFQZOZPK-UhrLibwTcpExtqC0RNhiw_3YvfJY&usqp=CAU") 
+    center/cover no-repeat;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Cinzel', serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #fff;
+  background: rgba(28, 28, 28, 0.9);
+  min-height: 100vh;
+  margin-top: 100px; /* espacio para el menú fijo */
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+  margin-bottom: 1rem;
+  color: #ffcc00;
+  font-size: 2rem;
+}
+
+/* ===== TARJETAS ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+  margin-top: 2rem;
+}
+
+.card {
+  background: rgba(50, 50, 50, 0.8);
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+}
+
+.card img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ffcc00;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+/* ===== BOTONES ===== */
+button {
+  background: #333;
+  color: #fff;
+  border: 2px solid #ffcc00;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+/* ===== MENSAJES ===== */
+.mensaje {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+/* ===== MENÚ PRINCIPAL ===== */
+.c-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #0a0a0a, #1a1a1a, #2e2e2e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  font-family: "Cinzel", serif;
+}
+
+/* ENLACES DEL MENÚ */
+.c-menu a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Efecto dorado */
+.c-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #c49a3d;
+  transition: width 0.3s ease;
+}
+
+.c-menu a:hover {
+  color: #c49a3d;
+  transform: scale(1.1);
+}
+
+.c-menu a:hover::after {
+  width: 100%;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .c-menu {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(10, 10, 10, 0.95);
+  }
+
+  .c-menu a {
+    font-size: 1.2rem;
+  }
+
+  .card img {
+    width: 160px;
+    height: 160px;
+  }
+
+  button {
+    padding: 0.6rem 1rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .card img {
+    width: 140px;
+    height: 140px;
+  }
+}
+/* === Ajustes responsivos globales (NO modifican .c-menu) === */
+
+/* Asegura que el contenido no quede bajo el menú fijo:
+   Si tu menú mide 72px de alto, ajusta ese valor. */
+:root {
+  --menu-height: 72px; /* ajusta si tu menú tiene otra altura */
+}
+
+/* Espacio superior para que el contenido no quede oculto */
+.container {
+  padding-top: calc(var(--menu-height) + 1rem); /* mantiene 1rem extra */
+}
+
+/* Layout de filtros: flexible y adaptativo */
+.filtros,
+.botones-filtro,
+.buscadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0.8rem auto;
+  box-sizing: border-box;
+}
+
+/* Inputs ocupan 100% en móvil y se limitan en escritorio */
+.filtros input,
+.buscadores input {
+  flex: 1 1 220px;      /* crecer, encoger, base 220px */
+  max-width: 320px;
+  min-width: 140px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  text-align: left;
+}
+
+/* Botones de filtro adaptativos */
+.botones-filtro button {
+  flex: 0 1 auto;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: 2px solid #ffcc00;
+  background: rgba(20,20,20,0.9);
+  color: #fff;
+  min-width: 120px;
+  box-sizing: border-box;
+}
+
+/* Grid de tarjetas responsivo (1 columna en móvil) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Tarjeta centrada con ancho máximo */
+.card {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Imágenes más pequeñas en móvil */
+.card img {
+  width: 140px;
+  height: 140px;
+}
+
+/* Mensajes y texto se ajustan */
+.mensaje, p {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+/* ===== Media queries ===== */
+@media (max-width: 980px) {
+  :root { --menu-height: 68px; }
+
+  .card img { width: 150px; height: 150px; }
+  .filtros input { flex-basis: 200px; max-width: 260px; }
+}
+
+@media (max-width: 768px) {
+  :root { --menu-height: 88px; } /* si menú ocupa más en móvil */
+
+  /* Poner filtros en columna y que ocupen casi todo el ancho */
+  .filtros, .botones-filtro, .buscadores {
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: stretch;
+    padding: 0 1rem;
+  }
+
+  .filtros input, .buscadores input, .botones-filtro button {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .card {
+    max-width: 95%;
+  }
+
+  .card img {
+    width: 140px;
+    height: 140px;
+    margin: 0.6rem auto;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 { font-size: 1.4rem; }
+  .card img { width: 120px; height: 120px; }
+  .botones-filtro button { padding: 0.5rem; min-width: 0; }
+}
+
+/* ===== FORZAR RESPONSIVIDAD GLOBAL (NO TOCA .c-menu) ===== */
+
+/* 1) Asegura box-sizing */
+html, body { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+
+/* 2) Meta fallback: cuerpo flexible */
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* 3) Evitar que el menú tape el contenido (ajusta si tu menú es más alto) */
+:root { --menu-height: 72px; }
+.container {
+  padding-top: calc(var(--menu-height) + 1rem) !important;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 4) Forzar inputs y botones fluidos y eliminar anchos fijos */
+.filtros, .buscadores, .botones-filtro, .grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.6rem !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.filtros input, .buscadores input, .botones-filtro button, .card, .grid > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Mantén tarjetas centradas pero adaptables */
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+  gap: 1rem !important;
+  padding: 0 1rem !important;
+}
+
+/* Imagen en tarjeta centrada y escalable */
+.card img {
+  display: block;
+  width: 140px !important;
+  height: 140px !important;
+  max-width: 45%;
+  margin: 0.6rem auto !important;
+  object-fit: cover;
+}
+
+/* Mensajes adaptativos */
+.mensaje, p {
+  font-size: 1rem !important;
+  line-height: 1.3 !important;
+}
+
+/* 5) Detectar overflow y marcar elementos problemáticos (temporal) */
+* {
+  /* descomenta la siguiente línea solo para depuración visual */
+  /* outline: 1px dashed rgba(255,255,255,0.03); */
+}
+
+/* 6) Media queries estrictas para móviles */
+@media (max-width: 768px) {
+  :root { --menu-height: 88px; }
+
+  .filtros, .botones-filtro, .buscadores {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 0 1rem !important;
+  }
+
+  .filtros input, .buscadores input, .botones-filtro button {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.8rem !important;
+  }
+
+  .card {
+    max-width: 95% !important;
+    margin: 0 auto !important;
+  }
+
+  .card img {
+    width: 120px !important;
+    height: 120px !important;
+    max-width: 40%;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 { font-size: 1.4rem !important; }
+  .card img { width: 110px !important; height: 110px !important; }
+}
